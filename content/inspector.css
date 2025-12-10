@@ -1,0 +1,81 @@
+/* Tailwinder Inspector Styles */
+
+/* Ensure overlay and tooltip are above everything */
+#tailwinder-overlay,
+#tailwinder-tooltip {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', monospace !important;
+  box-sizing: border-box !important;
+}
+
+/* Smooth transitions */
+#tailwinder-overlay {
+  transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#tailwinder-tooltip {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Scrollbar styling for tooltip if needed */
+#tailwinder-tooltip::-webkit-scrollbar {
+  width: 8px;
+}
+
+#tailwinder-tooltip::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+#tailwinder-tooltip::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+#tailwinder-tooltip::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Button hover effects */
+#tailwinder-tooltip button {
+  transition: all 0.2s ease;
+}
+
+#tailwinder-tooltip button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.1);
+}
+
+#tailwinder-tooltip button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Highlight pinned state */
+#tailwinder-overlay.pinned {
+  background: rgba(16, 185, 129, 0.3) !important;
+  border-color: rgba(16, 185, 129, 0.8) !important;
+}
+
+/* Animation for notification */
+@keyframes tailwinder-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tailwinder-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}

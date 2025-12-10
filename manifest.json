@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Tailwinder - Tailwind CSS Inspector",
+  "version": "1.0.0",
+  "description": "Convert any web page element into Tailwind CSS classes. Inspect, edit, and extract Tailwind components from any website.",
+  "icons": {
+    "16": "icons/icon-16.svg",
+    "32": "icons/icon-32.svg",
+    "48": "icons/icon-48.svg",
+    "96": "icons/icon-96.svg",
+    "128": "icons/icon-128.svg"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.svg",
+      "32": "icons/icon-32.svg",
+      "48": "icons/icon-48.svg",
+      "96": "icons/icon-96.svg"
+    },
+    "default_title": "Tailwinder Inspector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "css": ["content/inspector.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/overlay.html",
+        "icons/*",
+        "src/utils/tailwind-mapper-injected.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "devtools_page": "devtools/devtools.html",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tailwinder@browser.extension",
+      "strict_min_version": "109.0"
+    }
+  }
+}
