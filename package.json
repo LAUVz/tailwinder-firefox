@@ -1,0 +1,31 @@
+{
+  "name": "tailwinder-firefox",
+  "version": "1.0.0",
+  "description": "Firefox extension to convert web page elements into Tailwind CSS classes",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch",
+    "dev": "web-ext run --source-dir=dist --start-url about:debugging#/runtime/this-firefox",
+    "package": "web-ext build --source-dir=dist --artifacts-dir=build",
+    "lint": "web-ext lint --source-dir=dist",
+    "icons": "node scripts/generate-placeholder-icons.js",
+    "setup": "npm install && npm run icons && npm run build",
+    "verify": "node scripts/verify-setup.js",
+    "verify:verbose": "node scripts/verify-setup.js --verbose"
+  },
+  "keywords": [
+    "tailwind",
+    "css",
+    "inspector",
+    "firefox",
+    "browser-extension"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "web-ext": "^7.11.0"
+  },
+  "dependencies": {}
+}
